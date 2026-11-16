@@ -1,0 +1,109 @@
+### 9 Interactions Homework Problems
+## Problem 1 
+I downloaded the data using pynhanes: https://pypi.org/project/pynhanes/.
+Kaggle: https://www.kaggle.com/datasets/jayaantanaath/student-habits-vs-academic-performance/data.
+```{python}
+import pandas as pd
+import pynhanes
+import numpy as np
+import scipy
+import sklearn
+import matplotlib.pyplot as plt
+
+habitsdf = pd.read_csv("student_habits_performance.csv")  # dataset from Kaggle
+habitsdf
+
+#nhanes_df = pd.read_csv('CSV/nhanes_codebook.csv', skiprows=[13,14,20,21,33,156,157,181,182,183,184,242])
+#nhanes_df = pd.read_csv('CSV/nhanes_userdata.csv')
+#nhanes_df = pd.read_sas('XPT/DR1TOT_L.xpt')
+```
+```{python}
+#nhanes_df.head()
+```
+```{python}
+#pynhanes.variables.VARIABLES
+```
+```{python}
+#nhanes_df.columns
+# i had to do this manually...
+
+```
+Outcome: exam_score
+Predictors (Continuous): study_hours_per_day, social_media_hours, attendance_percentage, sleep_hours
+Predictors (Categorical): extracurricular_participation, parental_education_level
+```{python}
+habitsdf = habitsdf[["study_hours_per_day", "social_media_hours", "attendance_percentage", "sleep_hours", "extracurricular_participation", "parental_education_level", "exam_score"]]
+```
+```{python}
+habitsdf.head()
+```
+```{python}
+habitsdf.describe()
+```
+```{python}
+habitsdf["extracurricular_participation"].describe()
+```
+```{python}
+habitsdf["parental_education_level"].describe()
+```
+```{python}
+habitsdf["parental_education_level"] = habitsdf["parental_education_level"].fillna("Education via Experience")  # fill the "None" with a category so it is easier for me to read and understand
+```
+```{python}
+habitsdf.info()
+```
+# Group specific non-linear relationships
+exam_score given study_hours_per_day:
+```{python}
+#from scipy.interpolate import CubicSpline, interp1d
+#plt.rcParams['figure.figsize'] = (10, 10)
+
+# true values:
+
+X_true = habitsdf[["study_hours_per_day"]]
+Y_true = habitsdf[["exam_score"]]
+
+plt.scatter(X_true, Y_true, color="deeppink", marker="o")
+plt.xlabel("study_hours_per_day")
+plt.ylabel("exam_score")
+plt.title("exam_score given study_hours_per_day True Values")
+plt.show()
+
+# cs = CubicSpline(x, y)  # cubic spline interpolation
+# linear_int = interp1d(x, y)  # linear interpolation
+# print(cs)
+# print(linear_int)
+```
+```{python}
+# from sklearn.linear_model import LinearRegression
+# model = LinearRegression()
+
+# # train-test split
+# X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.33, random_state=42)
+
+
+
+# linreg = model.fit(x, y)
+# linreg.score(x, y)
+# linreg.get_params()
+```
+```{python}
+import statsmodels.api as sm
+from patsy import dmatrices
+
+model = sm.OLS(Y_true, X_true)
+results = model.fit()
+results.params
+```
+
+
+
+
+
+Sources:
+- https://www.geeksforgeeks.org/machine-learning/cubic-spline-interpolation/
+- https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html 
+- https://github.com/scikit-learn-contrib/sklearn-pandas
+- https://stackoverflow.com/questions/16782323/keep-selected-column-as-dataframe-instead-of-series/61877260#61877260 
+- https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html 
+- https://www.statsmodels.org/devel/generated/statsmodels.regression.linear_model.OLS.html

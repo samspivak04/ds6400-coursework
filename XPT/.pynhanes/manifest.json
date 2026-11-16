@@ -1,0 +1,28 @@
+{
+ "DSQTOT_L": {
+  "files": [
+   "DSQTOT_L.xpt"
+  ],
+  "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DSQTOT_L.xpt",
+  "survey": "2021-2023",
+  "code": "DSQTOT",
+  "component": "Dietary",
+  "remote_size": 2841520,
+  "last_modified": "Mon, 17 Mar 2025 15:41:13 GMT",
+  "published": "Updated April 2025",
+  "downloaded_at": "2026-11-16T01:25:10+00:00"
+ },
+ "DR1TOT_L": {
+  "files": [
+   "DR1TOT_L.xpt"
+  ],
+  "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DR1TOT_L.xpt",
+  "survey": "2021-2023",
+  "code": "DR1TOT",
+  "component": "Dietary",
+  "remote_size": 11932080,
+  "last_modified": "Mon, 12 Aug 2024 19:55:27 GMT",
+  "published": "October 2024",
+  "downloaded_at": "2026-11-16T01:25:11+00:00"
+ }
+}

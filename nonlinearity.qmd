@@ -116,3 +116,18 @@ Sources:
 - https://stackoverflow.com/questions/32660231/how-to-fit-a-polynomial-curve-to-data-using-scikit-learn
 - https://www.kaggle.com/code/lxlz1986/polynomial-regression-in-scikit-learn
 - https://stats.stackexchange.com/questions/58739/polynomial-regression-using-scikit-learn
+
+# for tmrw:
+- plot polynomial on top of true values graph, interpet
+- run other models and same thing
+- finish table
+- mathematical explanations
+
+# WITH EVERY SAVE:
+- ctrl + s (save all)
+- git add .
+- git commit -m ""
+- git push
+- quarto render
+- quarto preview
+- CHECK IF ON GITHUB
