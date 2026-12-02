@@ -1,0 +1,61 @@
+## Final exam
+# Simulation 1
+
+- 500 datasets with 200 observations each and 3 categorical variables 
+    - X1: 3 categories --> 10 to 12
+    - X2: 10 categories --> 0 to 9
+    - X3: 20 categories --> 13 to 33
+
+```{python}
+import pandas as pd
+import numpy as np
+import scipy
+import sklearn
+import matplotlib.pyplot as plt
+import os
+import tempfile
+import urllib.request
+#import pyreadr
+```
+
+```{python}
+# test
+rng = np.random.default_rng(5)
+X1 = rng.integers(10, 13, size=200)
+print(X1)
+# X1_1 = rng.integers(10, 13, size=200)
+# print(X1_1)
+X2 = rng.integers(0, 10, size=200)
+print(X2)
+
+X3 = rng.integers(13, 34, size=200)
+print(X3)
+```
+
+```{python}
+for i in range(500):
+    # X1_1 = rng.integers(10, 13, size=200)
+    X1 = rng.integers(10, 13, size=200)
+    X2 = rng.integers(0, 10, size=200)
+    little_array = np.append([X1], [X2], axis=0)
+    X3 = rng.integers(13, 34, size=200)
+    little_array = np.append(little_array, [X3], axis=0)
+    little_array = little_array.T
+    print(little_array)
+    print(little_array.shape)
+    if i == 0:
+        big_array = little_array
+    else:
+        # print(big_array.shape)
+        big_array = np.append(big_array, little_array, axis=0)
+
+print(big_array.shape)
+# we need 500 of teh 200 by 3 arrays
+```
+
+
+
+
+
+
+# Simulation 2

@@ -9,6 +9,10 @@ import numpy as np
 import scipy
 import sklearn
 import matplotlib.pyplot as plt
+import os
+import tempfile
+import urllib.request
+import pyreadr
 
 habitsdf = pd.read_csv("student_habits_performance.csv")  # dataset from Kaggle
 habitsdf
@@ -16,6 +20,10 @@ habitsdf
 #nhanes_df = pd.read_csv('CSV/nhanes_codebook.csv', skiprows=[13,14,20,21,33,156,157,181,182,183,184,242])
 #nhanes_df = pd.read_csv('CSV/nhanes_userdata.csv')
 #nhanes_df = pd.read_sas('XPT/DR1TOT_L.xpt')
+# Download the NHANES data (same source as Hmisc::getHdata)
+path = os.path.join(tempfile.gettempdir(), "nhgh.rda")
+urllib.request.urlretrieve("https://hbiostat.org/data/repo/nhgh.rda", path);
+nhgh = pyreadr.read_r(path)["nhgh"]
 ```
 ```{python}
 #nhanes_df.head()

@@ -12,6 +12,7 @@ book:
         - module3_GLM.qmd
         - nonlinearity.qmd
         - HW9.qmd
+        - finalexam.qmd
 
 format:
     html:
