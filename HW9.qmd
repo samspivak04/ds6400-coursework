@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 import os
 import tempfile
 import urllib.request
-import pyreadr
+#import pyreadr
 
 habitsdf = pd.read_csv("student_habits_performance.csv")  # dataset from Kaggle
 habitsdf
